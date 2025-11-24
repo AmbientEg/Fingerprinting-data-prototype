@@ -1,0 +1,15 @@
+[project]
+name = "fingerprinting-data-prototype"
+version = "0.1.0"
+
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "asyncpg",
+  "sqlalchemy",
+  "python-dotenv",
+]
+
+[build-system]
+requires = ["setuptools>=61", "wheel", "pip-tools"]
+build-backend = "setuptools.build_meta"

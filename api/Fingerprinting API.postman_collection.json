@@ -1,0 +1,225 @@
+{
+	"info": {
+		"_postman_id": "09dd3c71-96e0-4eb8-82a5-3c52b1df2fa2",
+		"name": "Fingerprinting API",
+		"description": "API for managing devices, beacons, fingerprint samples, and RSSI readings",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46742383",
+		"_collection_link": "https://rodynaamr-9568229.postman.co/workspace/My-Workspace~7514cf41-a650-4b24-8057-7b5072080efd/collection/46742383-09dd3c71-96e0-4eb8-82a5-3c52b1df2fa2?action=share&source=collection_link&creator=46742383"
+	},
+	"item": [
+		{
+			"name": "Create Device",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "device_id",
+							"value": "device_001"
+						},
+						{
+							"key": "brand",
+							"value": "BrandX"
+						},
+						{
+							"key": "model",
+							"value": "ModelY"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/device",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"device"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Beacon",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "beacon_id",
+							"value": "beacon_001"
+						},
+						{
+							"key": "x",
+							"value": "10.0"
+						},
+						{
+							"key": "y",
+							"value": "20.0"
+						},
+						{
+							"key": "mac_address",
+							"value": "AA:BB:CC:DD:EE:FF"
+						},
+						{
+							"key": "uuid",
+							"value": "uuid-1234"
+						},
+						{
+							"key": "major",
+							"value": "1"
+						},
+						{
+							"key": "minor",
+							"value": "100"
+						},
+						{
+							"key": "tx_power",
+							"value": "-59"
+						},
+						{
+							"key": "notes",
+							"value": "Test beacon"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/beacon",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"beacon"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Fingerprint Sample",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "device_id",
+							"value": "device_001"
+						},
+						{
+							"key": "brand",
+							"value": "BrandX"
+						},
+						{
+							"key": "model",
+							"value": "ModelY"
+						},
+						{
+							"key": "x",
+							"value": "5.0"
+						},
+						{
+							"key": "y",
+							"value": "10.0"
+						},
+						{
+							"key": "room",
+							"value": "RoomA"
+						},
+						{
+							"key": "notes",
+							"value": "First sample"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/fingerprint",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"fingerprint"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload RSSI CSV",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/path/to/your/rssi.csv"
+						},
+						{
+							"key": "sample_id",
+							"value": "1"
+						},
+						{
+							"key": "beacon_id",
+							"value": "beacon_001"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/rssi/upload",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"rssi",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
